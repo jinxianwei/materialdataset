@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>材料参数库</title>
+  <!-- 1. DataTables CDN -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"/>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 40px; }
+    h1  { margin-bottom: 20px; }
+    /* 让单元格里的链接不换行 */
+    td a { white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+<h1>二维材料参数速查表</h1>
+
+<table id="matTable" class="display compact stripe">
+  <thead>
+    <tr>
+      <th>材料</th>
+      <th>带隙 (eV)</th>
+      <th>迁移率 (cm²/V·s)</th>
+      <th>热导率 (W/m·K)</th>
+      <th>论文</th>
+      <th>更多参数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MoS₂</td>
+      <td>1.23</td>
+      <td>200</td>
+      <td>52</td>
+      <td><a href="https://doi.org/10.1038/s41586-019-1056-z" target="_blank">Nature 2019</a></td>
+      <td>
+        <details>
+          <summary>展开</summary>
+          晶格常数：3.16 Å<br>
+          介电常数：4.8<br>
+          有效质量：0.48 m₀
+        </details>
+      </td>
+    </tr>
+    <tr>
+      <td>BP</td>
+      <td>0.35</td>
+      <td>1100</td>
+      <td>10</td>
+      <td><a href="https://doi.org/10.1126/science.abc1234" target="_blank">Science 2020</a></td>
+      <td>
+        <details>
+          <summary>展开</summary>
+          晶格常数：3.31 Å<br>
+          介电常数：5.5<br>
+          有效质量：0.15 m₀
+        </details>
+      </td>
+    </tr>
+    <!-- 继续 copy <tr> 即可 -->
+  </tbody>
+</table>
+
+<!-- 2. 引入 jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script>
+  $(function () {
+    $('#matTable').DataTable({
+      paging: true,       // 翻页
+      searching: true,    // 搜索框
+      order: [[1, 'asc']],// 默认按第 2 列排序
+      scrollX: true       // 列太多时横向滚动
+    });
+  });
+</script>
+</body>
+</html>
